@@ -2,11 +2,13 @@ import sys
 
 
 def main():
+    check_condition = True
+    while check_condition:
+        sys.stdout.write("$ ")
 
-    sys.stdout.write("$ ")
+        command = input()
+        print(f"{command}: command not found")
 
-    command = input()
-    print(f"{command}: command not found")
 
 
 if __name__ == "__main__":
