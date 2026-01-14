@@ -1,27 +1,28 @@
 import sys
+import shutil
 
-
-BUILTINS = {
-
-    "type": lambda x: print(f"{x} is a shell builtin" if x in BUILTINS else f"{x}: not found"),
-    "exit": lambda code = 0, *_: sys.exit(int(code)),
-    "echo": lambda *args : print(" ".join(args)),
-}
 
 def main():
-    check_condition = True
-    while check_condition:
+
+    while 1:
         sys.stdout.write("$ ")
-        sys.stdout.flush()
+        command = input()
+        parts = command.split()
+        if command == "exit":
+            break
+        elif parts[0] == "echo":
+            print(" ".join(parts[1:]))
 
-        usr_input = input().split()
-        cmd = usr_input[0]
-        args = usr_input[1:]
+        elif parts[0] == "type":
+            if parts[1] == "echo" or parts[1] == "exit" or parts[1] == "type":
+                print(f"{parts[1]} is a shell builtin")
+            elif (path := shutil.which(parts[1])) is not None:
+                print(f"{parts[1]} is {path}")
+            else:
+                print(f"{" ".join(parts[1: ])}: not found")
 
-        if cmd in BUILTINS:
-            BUILTINS[cmd](*args)
         else:
-            print(f"{cmd}: command not found")
+            print(f"{command}: command not found")
         
 
 if __name__ == "__main__":
