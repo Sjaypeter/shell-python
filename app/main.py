@@ -1,19 +1,26 @@
 import sys
 
 
+BUILTINS = {
+    "exit": lambda code = 0, *_: sys.exit(int(code)),
+    "echo": lambda *args : print(" ".join(args)),
+}
+
 def main():
     check_condition = True
     while check_condition:
         sys.stdout.write("$ ")
-        valid_commands = ["echo", "cd", "clear", "ls", "exit", "help"]
+        sys.stdout.flush()
 
-        command = input()
-        if command is not None and command not in valid_commands:
-            print(f"{command}: command not found")
-        elif command == "exit":
-            break
+        usr_input = input().split()
+        cmd = usr_input[0]
+        args = usr_input[1:]
 
-
+        if cmd in BUILTINS:
+            BUILTINS[cmd](*args)
+        else:
+            print(f"{cmd}: command not found")
+        
 
 if __name__ == "__main__":
     main()
